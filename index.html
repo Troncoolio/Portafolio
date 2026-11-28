@@ -24,6 +24,8 @@
       --amber-text: #FAC775;
       --green-bg: #0B3B26;
       --green-text: #A7E8C3;
+      --yellow-bg: #3A3300;
+      --yellow-text: #F5E27A;
     }
 
     body {
@@ -153,6 +155,7 @@
     .lang-cpp { background: var(--blue-bg);   color: var(--blue-text); }
     .lang-java{ background: var(--amber-bg);  color: var(--amber-text); }
     .lang-web { background: var(--green-bg);  color: var(--green-text); }
+    .lang-js  { background: var(--yellow-bg); color: var(--yellow-text); }
 
     /* SKILLS */
     .skills-wrap {
@@ -216,6 +219,7 @@
   <symbol id="i-brand-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></symbol>
   <symbol id="i-brand-linkedin" viewBox="0 0 24 24"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M8 11l0 5"/><path d="M8 8l0 .01"/><path d="M12 16l0 -5"/><path d="M16 16v-3a2 2 0 0 0 -4 0"/></symbol>
   <symbol id="i-message-chatbot" viewBox="0 0 24 24"><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z"/><path d="M9.5 9h.01"/><path d="M14.5 9h.01"/><path d="M9.5 13a3.5 3.5 0 0 0 5 0"/></symbol>
+  <symbol id="i-atom" viewBox="0 0 24 24"><path d="M12 12v.01"/><path d="M19.071 4.929c-1.562 -1.562 -6 .337 -9.9 4.243c-3.905 3.905 -5.804 8.337 -4.242 9.9c1.562 1.561 6 -.338 9.9 -4.244c3.905 -3.905 5.804 -8.337 4.242 -9.9"/><path d="M4.929 4.929c-1.562 1.562 .337 6 4.243 9.9c3.905 3.905 8.337 5.804 9.9 4.242c1.561 -1.562 -.338 -6 -4.244 -9.9c-3.905 -3.905 -8.337 -5.804 -9.9 -4.242"/></symbol>
   <symbol id="i-world-www" viewBox="0 0 24 24"><path d="M19.5 7a9 9 0 0 0 -7.5 -4a8.991 8.991 0 0 0 -7.484 4"/><path d="M11.5 3a16.989 16.989 0 0 0 -1.826 4"/><path d="M12.5 3a16.989 16.989 0 0 1 1.828 4"/><path d="M19.5 17a9 9 0 0 1 -7.5 4a8.991 8.991 0 0 1 -7.484 -4"/><path d="M11.5 21a16.989 16.989 0 0 1 -1.826 -4"/><path d="M12.5 21a16.989 16.989 0 0 0 1.828 -4"/><path d="M2 10l1 4l1.5 -4l1.5 4l1 -4"/><path d="M17 10l1 4l1.5 -4l1.5 4l1 -4"/><path d="M9.5 10l1 4l1.5 -4l1.5 4l1 -4"/></symbol>
 </svg>
 <div class="port">
@@ -260,9 +264,16 @@
 
       <a class="proj-card" href="https://churrosdelcentro.netlify.app/" target="_blank">
         <h3><svg class="ic" aria-hidden="true"><use href="#i-world-www"/></svg> Churros del Centro</h3>
-        <p>Sitio web para un negocio de churros, desplegado en Netlify.</p>
-        <span class="proj-lang lang-web">Web · Netlify</span>
+        <p>Sitio web para una churrería de Sayula, Jalisco: menú con precios, ubicación con mapa, horario y pedidos por WhatsApp.</p>
+        <span class="proj-lang lang-cpp">React</span>
+        <span class="proj-lang lang-web">Vite · Netlify</span>
       </a>
+
+      <div class="proj-card">
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg> Laboratorio de Física</h3>
+        <p>Laboratorio interactivo de simulaciones de física en 2D y 3D, hecho en JavaScript vanilla.</p>
+        <span class="proj-lang lang-js">JavaScript</span>
+      </div>
 
       <a class="proj-card" href="https://github.com/Troncoolio/nrfProyectoESP32" target="_blank">
         <h3><svg class="ic" aria-hidden="true"><use href="#i-wifi-off"/></svg> Inhibidor RF</h3>
