@@ -1,12 +1,16 @@
-from flask import Flask, render_template
+# Servidor opcional (IBM Code Engine / Docker). En GitHub Pages no se usa:
+# Pages sirve index.html directamente desde la raíz del repo.
+import os
+
+from flask import Flask, send_file
 
 app = Flask(__name__)
+INDEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
 
 
 @app.route("/")
 def index():
-    resp = app.make_response(render_template("index.html"))
-    # Deja que el navegador / CDN reutilicen la página una hora
+    resp = send_file(INDEX, max_age=3600)
     resp.headers["Cache-Control"] = "public, max-age=3600"
     return resp
 
