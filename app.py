@@ -5,7 +5,8 @@ import os
 from flask import Flask, send_file
 
 app = Flask(__name__)
-INDEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
+BASE = os.path.dirname(os.path.abspath(__file__))
+INDEX = os.path.join(BASE, "index.html")
 
 
 @app.route("/")
@@ -13,6 +14,11 @@ def index():
     resp = send_file(INDEX, max_age=3600)
     resp.headers["Cache-Control"] = "public, max-age=3600"
     return resp
+
+
+@app.route("/avatar.jpg")
+def avatar():
+    return send_file(os.path.join(BASE, "avatar.jpg"), max_age=86400)
 
 
 @app.route("/healthz")
