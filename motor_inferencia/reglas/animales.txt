@@ -1,0 +1,24 @@
+# ==========================================================
+# Sistema de producción: identificación de animales
+# Sintaxis: Rn: SI antecedente1 Y antecedente2 ... ENTONCES consecuente
+# ==========================================================
+
+R1: SI tiene pelo ENTONCES mamifero
+R2: SI da leche ENTONCES mamifero
+R3: SI tiene plumas ENTONCES ave
+R4: SI vuela Y pone huevos ENTONCES ave
+R5: SI mamifero Y come carne ENTONCES carnivoro
+R6: SI mamifero Y tiene dientes puntiagudos Y tiene garras Y tiene ojos al frente ENTONCES carnivoro
+R7: SI mamifero Y tiene pezunas ENTONCES ungulado
+R8: SI mamifero Y rumia ENTONCES ungulado
+R9: SI carnivoro Y color pardo Y tiene manchas oscuras ENTONCES guepardo
+R10: SI carnivoro Y color pardo Y tiene rayas negras ENTONCES tigre
+R11: SI ungulado Y cuello largo Y patas largas Y tiene manchas oscuras ENTONCES jirafa
+R12: SI ungulado Y tiene rayas negras ENTONCES cebra
+R13: SI ave Y no vuela Y cuello largo Y patas largas ENTONCES avestruz
+R14: SI ave Y no vuela Y nada Y plumaje blanco con negro ENTONCES pinguino
+R15: SI ave Y vuela muy bien ENTONCES albatros
+
+# Datos de entrada (opcionales, se pueden cambiar desde el menú)
+HECHOS: tiene pelo, come carne, color pardo, tiene manchas oscuras
+META: guepardo

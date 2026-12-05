@@ -1,0 +1,59 @@
+Caso de prueba CP07: Auto: 'llevar al taller' se prueba con R10 (falla) y después con R11 (hacia atrás)
+Archivo de reglas: reglas/diagnostico_auto.txt
+Hechos iniciales: no gira el motor, luces encienden
+Meta: recomendar llevar al taller
+Encadenamiento: hacia atrás
+Resultado esperado: ÉXITO | Reglas esperadas: R3, R11
+
+======================================================================
+ENCADENAMIENTO HACIA ATRÁS
+======================================================================
+Meta: recomendar llevar al taller
+Base de hechos inicial: { no gira el motor, luces encienden }
+Resolución de conflictos: se prueban las reglas del conjunto conflicto en orden.
+
+Meta: recomendar llevar al taller
+  Conjunto conflicto (reglas que concluyen 'recomendar llevar al taller'): { R10, R11 }
+  Regla seleccionada: R10: SI falla en bomba de gasolina ENTONCES recomendar llevar al taller
+  Nuevas metas: { falla en bomba de gasolina }
+    Meta: falla en bomba de gasolina
+      Conjunto conflicto (reglas que concluyen 'falla en bomba de gasolina'): { R5 }
+      Regla seleccionada: R5: SI sin combustible Y indicador marca lleno ENTONCES falla en bomba de gasolina
+      Nuevas metas: { sin combustible, indicador marca lleno }
+        Meta: sin combustible
+          Conjunto conflicto (reglas que concluyen 'sin combustible'): { R4 }
+          Regla seleccionada: R4: SI gira el motor Y no arranca Y no huele a gasolina ENTONCES sin combustible
+          Nuevas metas: { gira el motor, no arranca, no huele a gasolina }
+            Meta: gira el motor
+              Conjunto conflicto (reglas que concluyen 'gira el motor'): { } (vacío)
+              [X] 'gira el motor' no está en la base de hechos y ninguna regla lo concluye.
+          [X] R4 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+          [X] Ninguna regla permitió demostrar 'sin combustible'.
+      [X] R5 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+      [X] Ninguna regla permitió demostrar 'falla en bomba de gasolina'.
+  [X] R10 no se puede disparar. Conjunto conflicto restante: { R11 }
+  Regla seleccionada: R11: SI falla en motor de arranque ENTONCES recomendar llevar al taller
+  Nuevas metas: { falla en motor de arranque }
+    Meta: falla en motor de arranque
+      Conjunto conflicto (reglas que concluyen 'falla en motor de arranque'): { R3 }
+      Regla seleccionada: R3: SI no gira el motor Y luces encienden ENTONCES falla en motor de arranque
+      Nuevas metas: { no gira el motor, luces encienden }
+        Meta: no gira el motor
+          [OK] 'no gira el motor' está en la base de hechos.
+        Meta: luces encienden
+          [OK] 'luces encienden' está en la base de hechos.
+      Regla disparada: R3  ->  se agrega 'falla en motor de arranque' a la base de hechos
+      Base de hechos: { no gira el motor, luces encienden, falla en motor de arranque }
+  Regla disparada: R11  ->  se agrega 'recomendar llevar al taller' a la base de hechos
+  Base de hechos: { no gira el motor, luces encienden, falla en motor de arranque, recomendar llevar al taller }
+
+======================================================================
+RESULTADO
+======================================================================
+ÉXITO: la meta 'recomendar llevar al taller' fue validada.
+Base de hechos final: { no gira el motor, luces encienden, falla en motor de arranque, recomendar llevar al taller }
+Reglas disparadas (en orden): { R3, R11 }
+Reglas que llevaron a la meta:
+    R3: SI no gira el motor Y luces encienden ENTONCES falla en motor de arranque
+    R11: SI falla en motor de arranque ENTONCES recomendar llevar al taller
+======================================================================

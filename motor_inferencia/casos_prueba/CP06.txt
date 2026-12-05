@@ -1,0 +1,50 @@
+Caso de prueba CP06: Auto: tanque vacío -> recomendar cargar gasolina (hacia adelante)
+Archivo de reglas: reglas/diagnostico_auto.txt
+Hechos iniciales: gira el motor, no arranca, no huele a gasolina, indicador marca vacio
+Meta: recomendar cargar gasolina
+Encadenamiento: hacia adelante
+Resultado esperado: ÉXITO | Reglas esperadas: R4, R6, R9
+
+======================================================================
+ENCADENAMIENTO HACIA ADELANTE
+======================================================================
+Meta: recomendar cargar gasolina
+Base de hechos inicial: { gira el motor, no arranca, no huele a gasolina, indicador marca vacio }
+Resolución de conflictos: se selecciona la primera regla del conjunto conflicto (orden de las reglas).
+
+--- Iteración 1 --------------------------------------------------
+Base de hechos:      { gira el motor, no arranca, no huele a gasolina, indicador marca vacio }
+Conjunto conflicto:  { R4 }
+Regla seleccionada:  R4
+Regla disparada:     R4: SI gira el motor Y no arranca Y no huele a gasolina ENTONCES sin combustible
+Nuevo hecho:         sin combustible
+Base de hechos:      { gira el motor, no arranca, no huele a gasolina, indicador marca vacio, sin combustible }
+
+--- Iteración 2 --------------------------------------------------
+Base de hechos:      { gira el motor, no arranca, no huele a gasolina, indicador marca vacio, sin combustible }
+Conjunto conflicto:  { R6 }
+Regla seleccionada:  R6
+Regla disparada:     R6: SI sin combustible Y indicador marca vacio ENTONCES tanque vacio
+Nuevo hecho:         tanque vacio
+Base de hechos:      { gira el motor, no arranca, no huele a gasolina, indicador marca vacio, sin combustible, tanque vacio }
+
+--- Iteración 3 --------------------------------------------------
+Base de hechos:      { gira el motor, no arranca, no huele a gasolina, indicador marca vacio, sin combustible, tanque vacio }
+Conjunto conflicto:  { R9 }
+Regla seleccionada:  R9
+Regla disparada:     R9: SI tanque vacio ENTONCES recomendar cargar gasolina
+Nuevo hecho:         recomendar cargar gasolina
+Base de hechos:      { gira el motor, no arranca, no huele a gasolina, indicador marca vacio, sin combustible, tanque vacio, recomendar cargar gasolina }
+La meta 'recomendar cargar gasolina' ya está en la base de hechos.
+
+======================================================================
+RESULTADO
+======================================================================
+ÉXITO: la meta 'recomendar cargar gasolina' fue validada.
+Base de hechos final: { gira el motor, no arranca, no huele a gasolina, indicador marca vacio, sin combustible, tanque vacio, recomendar cargar gasolina }
+Reglas disparadas (en orden): { R4, R6, R9 }
+Reglas que llevaron a la meta:
+    R4: SI gira el motor Y no arranca Y no huele a gasolina ENTONCES sin combustible
+    R6: SI sin combustible Y indicador marca vacio ENTONCES tanque vacio
+    R9: SI tanque vacio ENTONCES recomendar cargar gasolina
+======================================================================

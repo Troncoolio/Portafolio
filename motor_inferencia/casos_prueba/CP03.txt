@@ -1,0 +1,56 @@
+Caso de prueba CP03: Animales: cebra; hacia atrás prueba R1 (falla) y luego R2 para 'mamifero'
+Archivo de reglas: reglas/animales.txt
+Hechos iniciales: da leche, tiene pezunas, tiene rayas negras
+Meta: cebra
+Encadenamiento: hacia atrás
+Resultado esperado: ÉXITO | Reglas esperadas: R2, R7, R12
+
+======================================================================
+ENCADENAMIENTO HACIA ATRÁS
+======================================================================
+Meta: cebra
+Base de hechos inicial: { da leche, tiene pezunas, tiene rayas negras }
+Resolución de conflictos: se prueban las reglas del conjunto conflicto en orden.
+
+Meta: cebra
+  Conjunto conflicto (reglas que concluyen 'cebra'): { R12 }
+  Regla seleccionada: R12: SI ungulado Y tiene rayas negras ENTONCES cebra
+  Nuevas metas: { ungulado, tiene rayas negras }
+    Meta: ungulado
+      Conjunto conflicto (reglas que concluyen 'ungulado'): { R7, R8 }
+      Regla seleccionada: R7: SI mamifero Y tiene pezunas ENTONCES ungulado
+      Nuevas metas: { mamifero, tiene pezunas }
+        Meta: mamifero
+          Conjunto conflicto (reglas que concluyen 'mamifero'): { R1, R2 }
+          Regla seleccionada: R1: SI tiene pelo ENTONCES mamifero
+          Nuevas metas: { tiene pelo }
+            Meta: tiene pelo
+              Conjunto conflicto (reglas que concluyen 'tiene pelo'): { } (vacío)
+              [X] 'tiene pelo' no está en la base de hechos y ninguna regla lo concluye.
+          [X] R1 no se puede disparar. Conjunto conflicto restante: { R2 }
+          Regla seleccionada: R2: SI da leche ENTONCES mamifero
+          Nuevas metas: { da leche }
+            Meta: da leche
+              [OK] 'da leche' está en la base de hechos.
+          Regla disparada: R2  ->  se agrega 'mamifero' a la base de hechos
+          Base de hechos: { da leche, tiene pezunas, tiene rayas negras, mamifero }
+        Meta: tiene pezunas
+          [OK] 'tiene pezunas' está en la base de hechos.
+      Regla disparada: R7  ->  se agrega 'ungulado' a la base de hechos
+      Base de hechos: { da leche, tiene pezunas, tiene rayas negras, mamifero, ungulado }
+    Meta: tiene rayas negras
+      [OK] 'tiene rayas negras' está en la base de hechos.
+  Regla disparada: R12  ->  se agrega 'cebra' a la base de hechos
+  Base de hechos: { da leche, tiene pezunas, tiene rayas negras, mamifero, ungulado, cebra }
+
+======================================================================
+RESULTADO
+======================================================================
+ÉXITO: la meta 'cebra' fue validada.
+Base de hechos final: { da leche, tiene pezunas, tiene rayas negras, mamifero, ungulado, cebra }
+Reglas disparadas (en orden): { R2, R7, R12 }
+Reglas que llevaron a la meta:
+    R2: SI da leche ENTONCES mamifero
+    R7: SI mamifero Y tiene pezunas ENTONCES ungulado
+    R12: SI ungulado Y tiene rayas negras ENTONCES cebra
+======================================================================

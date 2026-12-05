@@ -1,0 +1,50 @@
+Caso de prueba CP01: Animales: identificar un guepardo (hacia adelante)
+Archivo de reglas: reglas/animales.txt
+Hechos iniciales: tiene pelo, come carne, color pardo, tiene manchas oscuras
+Meta: guepardo
+Encadenamiento: hacia adelante
+Resultado esperado: ÉXITO | Reglas esperadas: R1, R5, R9
+
+======================================================================
+ENCADENAMIENTO HACIA ADELANTE
+======================================================================
+Meta: guepardo
+Base de hechos inicial: { tiene pelo, come carne, color pardo, tiene manchas oscuras }
+Resolución de conflictos: se selecciona la primera regla del conjunto conflicto (orden de las reglas).
+
+--- Iteración 1 --------------------------------------------------
+Base de hechos:      { tiene pelo, come carne, color pardo, tiene manchas oscuras }
+Conjunto conflicto:  { R1 }
+Regla seleccionada:  R1
+Regla disparada:     R1: SI tiene pelo ENTONCES mamifero
+Nuevo hecho:         mamifero
+Base de hechos:      { tiene pelo, come carne, color pardo, tiene manchas oscuras, mamifero }
+
+--- Iteración 2 --------------------------------------------------
+Base de hechos:      { tiene pelo, come carne, color pardo, tiene manchas oscuras, mamifero }
+Conjunto conflicto:  { R5 }
+Regla seleccionada:  R5
+Regla disparada:     R5: SI mamifero Y come carne ENTONCES carnivoro
+Nuevo hecho:         carnivoro
+Base de hechos:      { tiene pelo, come carne, color pardo, tiene manchas oscuras, mamifero, carnivoro }
+
+--- Iteración 3 --------------------------------------------------
+Base de hechos:      { tiene pelo, come carne, color pardo, tiene manchas oscuras, mamifero, carnivoro }
+Conjunto conflicto:  { R9 }
+Regla seleccionada:  R9
+Regla disparada:     R9: SI carnivoro Y color pardo Y tiene manchas oscuras ENTONCES guepardo
+Nuevo hecho:         guepardo
+Base de hechos:      { tiene pelo, come carne, color pardo, tiene manchas oscuras, mamifero, carnivoro, guepardo }
+La meta 'guepardo' ya está en la base de hechos.
+
+======================================================================
+RESULTADO
+======================================================================
+ÉXITO: la meta 'guepardo' fue validada.
+Base de hechos final: { tiene pelo, come carne, color pardo, tiene manchas oscuras, mamifero, carnivoro, guepardo }
+Reglas disparadas (en orden): { R1, R5, R9 }
+Reglas que llevaron a la meta:
+    R1: SI tiene pelo ENTONCES mamifero
+    R5: SI mamifero Y come carne ENTONCES carnivoro
+    R9: SI carnivoro Y color pardo Y tiene manchas oscuras ENTONCES guepardo
+======================================================================

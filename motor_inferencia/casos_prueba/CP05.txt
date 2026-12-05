@@ -1,0 +1,43 @@
+Caso de prueba CP05: Animales: pingüino sin el hecho 'plumaje blanco con negro' (hacia atrás)
+Archivo de reglas: reglas/animales.txt
+Hechos iniciales: tiene plumas, no vuela, nada
+Meta: pinguino
+Encadenamiento: hacia atrás
+Resultado esperado: FRACASO | Reglas esperadas: -
+
+======================================================================
+ENCADENAMIENTO HACIA ATRÁS
+======================================================================
+Meta: pinguino
+Base de hechos inicial: { tiene plumas, no vuela, nada }
+Resolución de conflictos: se prueban las reglas del conjunto conflicto en orden.
+
+Meta: pinguino
+  Conjunto conflicto (reglas que concluyen 'pinguino'): { R14 }
+  Regla seleccionada: R14: SI ave Y no vuela Y nada Y plumaje blanco con negro ENTONCES pinguino
+  Nuevas metas: { ave, no vuela, nada, plumaje blanco con negro }
+    Meta: ave
+      Conjunto conflicto (reglas que concluyen 'ave'): { R3, R4 }
+      Regla seleccionada: R3: SI tiene plumas ENTONCES ave
+      Nuevas metas: { tiene plumas }
+        Meta: tiene plumas
+          [OK] 'tiene plumas' está en la base de hechos.
+      Regla disparada: R3  ->  se agrega 'ave' a la base de hechos
+      Base de hechos: { tiene plumas, no vuela, nada, ave }
+    Meta: no vuela
+      [OK] 'no vuela' está en la base de hechos.
+    Meta: nada
+      [OK] 'nada' está en la base de hechos.
+    Meta: plumaje blanco con negro
+      Conjunto conflicto (reglas que concluyen 'plumaje blanco con negro'): { } (vacío)
+      [X] 'plumaje blanco con negro' no está en la base de hechos y ninguna regla lo concluye.
+  [X] R14 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+  [X] Ninguna regla permitió demostrar 'pinguino'.
+
+======================================================================
+RESULTADO
+======================================================================
+FRACASO: la meta 'pinguino' NO se pudo validar con las reglas y hechos dados.
+Base de hechos final: { tiene plumas, no vuela, nada, ave }
+Reglas disparadas (en orden): { R3 }
+======================================================================

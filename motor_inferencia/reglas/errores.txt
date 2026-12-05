@@ -1,0 +1,12 @@
+# ==========================================================
+# Archivo con errores INTENCIONALES para probar la validación.
+# El programa debe rechazarlo e indicar cada línea con error.
+# ==========================================================
+
+R1: SI A Y B ENTONCES C
+R2: SI C D
+R3: SI A ENTONCES B Y C
+R4: SI A O B ENTONCES D
+R5: A Y B ENTONCES E
+R1: SI E ENTONCES F
+R7: SI ENTONCES G

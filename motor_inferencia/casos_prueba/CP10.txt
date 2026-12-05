@@ -1,0 +1,61 @@
+Caso de prueba CP10: Letras: meta H; R5 falla y se usa R7 (retroceso, hacia atrás)
+Archivo de reglas: reglas/letras.txt
+Hechos iniciales: A, J
+Meta: H
+Encadenamiento: hacia atrás
+Resultado esperado: ÉXITO | Reglas esperadas: R6, R7
+
+======================================================================
+ENCADENAMIENTO HACIA ATRÁS
+======================================================================
+Meta: h
+Base de hechos inicial: { a, j }
+Resolución de conflictos: se prueban las reglas del conjunto conflicto en orden.
+
+Meta: h
+  Conjunto conflicto (reglas que concluyen 'h'): { R5, R7 }
+  Regla seleccionada: R5: SI e Y g ENTONCES h
+  Nuevas metas: { e, g }
+    Meta: e
+      Conjunto conflicto (reglas que concluyen 'e'): { R2 }
+      Regla seleccionada: R2: SI c Y d ENTONCES e
+      Nuevas metas: { c, d }
+        Meta: c
+          Conjunto conflicto (reglas que concluyen 'c'): { R1 }
+          Regla seleccionada: R1: SI a Y b ENTONCES c
+          Nuevas metas: { a, b }
+            Meta: a
+              [OK] 'a' está en la base de hechos.
+            Meta: b
+              Conjunto conflicto (reglas que concluyen 'b'): { } (vacío)
+              [X] 'b' no está en la base de hechos y ninguna regla lo concluye.
+          [X] R1 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+          [X] Ninguna regla permitió demostrar 'c'.
+      [X] R2 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+      [X] Ninguna regla permitió demostrar 'e'.
+  [X] R5 no se puede disparar. Conjunto conflicto restante: { R7 }
+  Regla seleccionada: R7: SI i Y j ENTONCES h
+  Nuevas metas: { i, j }
+    Meta: i
+      Conjunto conflicto (reglas que concluyen 'i'): { R6 }
+      Regla seleccionada: R6: SI a ENTONCES i
+      Nuevas metas: { a }
+        Meta: a
+          [OK] 'a' está en la base de hechos.
+      Regla disparada: R6  ->  se agrega 'i' a la base de hechos
+      Base de hechos: { a, j, i }
+    Meta: j
+      [OK] 'j' está en la base de hechos.
+  Regla disparada: R7  ->  se agrega 'h' a la base de hechos
+  Base de hechos: { a, j, i, h }
+
+======================================================================
+RESULTADO
+======================================================================
+ÉXITO: la meta 'h' fue validada.
+Base de hechos final: { a, j, i, h }
+Reglas disparadas (en orden): { R6, R7 }
+Reglas que llevaron a la meta:
+    R6: SI a ENTONCES i
+    R7: SI i Y j ENTONCES h
+======================================================================

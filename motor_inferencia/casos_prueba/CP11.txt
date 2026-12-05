@@ -1,0 +1,72 @@
+Caso de prueba CP11: Letras: meta L sin hechos; detecta el ciclo K <-> L y fracasa (hacia atrás)
+Archivo de reglas: reglas/letras.txt
+Hechos iniciales: (ninguno)
+Meta: L
+Encadenamiento: hacia atrás
+Resultado esperado: FRACASO | Reglas esperadas: -
+
+======================================================================
+ENCADENAMIENTO HACIA ATRÁS
+======================================================================
+Meta: l
+Base de hechos inicial: { } (vacío)
+Resolución de conflictos: se prueban las reglas del conjunto conflicto en orden.
+
+Meta: l
+  Conjunto conflicto (reglas que concluyen 'l'): { R9 }
+  Regla seleccionada: R9: SI k ENTONCES l
+  Nuevas metas: { k }
+    Meta: k
+      Conjunto conflicto (reglas que concluyen 'k'): { R8, R10 }
+      Regla seleccionada: R8: SI h ENTONCES k
+      Nuevas metas: { h }
+        Meta: h
+          Conjunto conflicto (reglas que concluyen 'h'): { R5, R7 }
+          Regla seleccionada: R5: SI e Y g ENTONCES h
+          Nuevas metas: { e, g }
+            Meta: e
+              Conjunto conflicto (reglas que concluyen 'e'): { R2 }
+              Regla seleccionada: R2: SI c Y d ENTONCES e
+              Nuevas metas: { c, d }
+                Meta: c
+                  Conjunto conflicto (reglas que concluyen 'c'): { R1 }
+                  Regla seleccionada: R1: SI a Y b ENTONCES c
+                  Nuevas metas: { a, b }
+                    Meta: a
+                      Conjunto conflicto (reglas que concluyen 'a'): { } (vacío)
+                      [X] 'a' no está en la base de hechos y ninguna regla lo concluye.
+                  [X] R1 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+                  [X] Ninguna regla permitió demostrar 'c'.
+              [X] R2 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+              [X] Ninguna regla permitió demostrar 'e'.
+          [X] R5 no se puede disparar. Conjunto conflicto restante: { R7 }
+          Regla seleccionada: R7: SI i Y j ENTONCES h
+          Nuevas metas: { i, j }
+            Meta: i
+              Conjunto conflicto (reglas que concluyen 'i'): { R6 }
+              Regla seleccionada: R6: SI a ENTONCES i
+              Nuevas metas: { a }
+                Meta: a
+                  Conjunto conflicto (reglas que concluyen 'a'): { } (vacío)
+                  [X] 'a' no está en la base de hechos y ninguna regla lo concluye.
+              [X] R6 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+              [X] Ninguna regla permitió demostrar 'i'.
+          [X] R7 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+          [X] Ninguna regla permitió demostrar 'h'.
+      [X] R8 no se puede disparar. Conjunto conflicto restante: { R10 }
+      Regla seleccionada: R10: SI l ENTONCES k
+      Nuevas metas: { l }
+        Meta: l
+          [X] Ciclo detectado: 'l' ya se está verificando. Se descarta este camino.
+      [X] R10 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+      [X] Ninguna regla permitió demostrar 'k'.
+  [X] R9 no se puede disparar. Conjunto conflicto restante: { } (vacío)
+  [X] Ninguna regla permitió demostrar 'l'.
+
+======================================================================
+RESULTADO
+======================================================================
+FRACASO: la meta 'l' NO se pudo validar con las reglas y hechos dados.
+Base de hechos final: { } (vacío)
+Reglas disparadas (en orden): { } (vacío)
+======================================================================

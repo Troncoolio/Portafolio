@@ -1,0 +1,75 @@
+Caso de prueba CP09: Letras: meta K (hacia atrás)
+Archivo de reglas: reglas/letras.txt
+Hechos iniciales: A, B, D
+Meta: K
+Encadenamiento: hacia atrás
+Resultado esperado: ÉXITO | Reglas esperadas: R1, R2, R3, R4, R5, R8
+
+======================================================================
+ENCADENAMIENTO HACIA ATRÁS
+======================================================================
+Meta: k
+Base de hechos inicial: { a, b, d }
+Resolución de conflictos: se prueban las reglas del conjunto conflicto en orden.
+
+Meta: k
+  Conjunto conflicto (reglas que concluyen 'k'): { R8, R10 }
+  Regla seleccionada: R8: SI h ENTONCES k
+  Nuevas metas: { h }
+    Meta: h
+      Conjunto conflicto (reglas que concluyen 'h'): { R5, R7 }
+      Regla seleccionada: R5: SI e Y g ENTONCES h
+      Nuevas metas: { e, g }
+        Meta: e
+          Conjunto conflicto (reglas que concluyen 'e'): { R2 }
+          Regla seleccionada: R2: SI c Y d ENTONCES e
+          Nuevas metas: { c, d }
+            Meta: c
+              Conjunto conflicto (reglas que concluyen 'c'): { R1 }
+              Regla seleccionada: R1: SI a Y b ENTONCES c
+              Nuevas metas: { a, b }
+                Meta: a
+                  [OK] 'a' está en la base de hechos.
+                Meta: b
+                  [OK] 'b' está en la base de hechos.
+              Regla disparada: R1  ->  se agrega 'c' a la base de hechos
+              Base de hechos: { a, b, d, c }
+            Meta: d
+              [OK] 'd' está en la base de hechos.
+          Regla disparada: R2  ->  se agrega 'e' a la base de hechos
+          Base de hechos: { a, b, d, c, e }
+        Meta: g
+          Conjunto conflicto (reglas que concluyen 'g'): { R4 }
+          Regla seleccionada: R4: SI f ENTONCES g
+          Nuevas metas: { f }
+            Meta: f
+              Conjunto conflicto (reglas que concluyen 'f'): { R3 }
+              Regla seleccionada: R3: SI b Y d ENTONCES f
+              Nuevas metas: { b, d }
+                Meta: b
+                  [OK] 'b' está en la base de hechos.
+                Meta: d
+                  [OK] 'd' está en la base de hechos.
+              Regla disparada: R3  ->  se agrega 'f' a la base de hechos
+              Base de hechos: { a, b, d, c, e, f }
+          Regla disparada: R4  ->  se agrega 'g' a la base de hechos
+          Base de hechos: { a, b, d, c, e, f, g }
+      Regla disparada: R5  ->  se agrega 'h' a la base de hechos
+      Base de hechos: { a, b, d, c, e, f, g, h }
+  Regla disparada: R8  ->  se agrega 'k' a la base de hechos
+  Base de hechos: { a, b, d, c, e, f, g, h, k }
+
+======================================================================
+RESULTADO
+======================================================================
+ÉXITO: la meta 'k' fue validada.
+Base de hechos final: { a, b, d, c, e, f, g, h, k }
+Reglas disparadas (en orden): { R1, R2, R3, R4, R5, R8 }
+Reglas que llevaron a la meta:
+    R1: SI a Y b ENTONCES c
+    R2: SI c Y d ENTONCES e
+    R3: SI b Y d ENTONCES f
+    R4: SI f ENTONCES g
+    R5: SI e Y g ENTONCES h
+    R8: SI h ENTONCES k
+======================================================================

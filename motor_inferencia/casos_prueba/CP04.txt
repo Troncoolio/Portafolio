@@ -1,0 +1,34 @@
+Caso de prueba CP04: Animales: pingüino sin el hecho 'plumaje blanco con negro' (hacia adelante)
+Archivo de reglas: reglas/animales.txt
+Hechos iniciales: tiene plumas, no vuela, nada
+Meta: pinguino
+Encadenamiento: hacia adelante
+Resultado esperado: FRACASO | Reglas esperadas: -
+
+======================================================================
+ENCADENAMIENTO HACIA ADELANTE
+======================================================================
+Meta: pinguino
+Base de hechos inicial: { tiene plumas, no vuela, nada }
+Resolución de conflictos: se selecciona la primera regla del conjunto conflicto (orden de las reglas).
+
+--- Iteración 1 --------------------------------------------------
+Base de hechos:      { tiene plumas, no vuela, nada }
+Conjunto conflicto:  { R3 }
+Regla seleccionada:  R3
+Regla disparada:     R3: SI tiene plumas ENTONCES ave
+Nuevo hecho:         ave
+Base de hechos:      { tiene plumas, no vuela, nada, ave }
+
+--- Iteración 2 --------------------------------------------------
+Base de hechos:      { tiene plumas, no vuela, nada, ave }
+Conjunto conflicto:  { } (vacío)
+El conjunto conflicto está vacío: no se pueden deducir más hechos.
+
+======================================================================
+RESULTADO
+======================================================================
+FRACASO: la meta 'pinguino' NO se pudo validar con las reglas y hechos dados.
+Base de hechos final: { tiene plumas, no vuela, nada, ave }
+Reglas disparadas (en orden): { R3 }
+======================================================================

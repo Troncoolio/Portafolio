@@ -1,0 +1,90 @@
+Caso de prueba CP12: Letras: meta Z inalcanzable (hacia adelante)
+Archivo de reglas: reglas/letras.txt
+Hechos iniciales: A, B, D
+Meta: Z
+Encadenamiento: hacia adelante
+Resultado esperado: FRACASO | Reglas esperadas: -
+
+======================================================================
+ENCADENAMIENTO HACIA ADELANTE
+======================================================================
+Meta: z
+Base de hechos inicial: { a, b, d }
+Resolución de conflictos: se selecciona la primera regla del conjunto conflicto (orden de las reglas).
+
+--- Iteración 1 --------------------------------------------------
+Base de hechos:      { a, b, d }
+Conjunto conflicto:  { R1, R3, R6 }
+Regla seleccionada:  R1
+Regla disparada:     R1: SI a Y b ENTONCES c
+Nuevo hecho:         c
+Base de hechos:      { a, b, d, c }
+
+--- Iteración 2 --------------------------------------------------
+Base de hechos:      { a, b, d, c }
+Conjunto conflicto:  { R2, R3, R6 }
+Regla seleccionada:  R2
+Regla disparada:     R2: SI c Y d ENTONCES e
+Nuevo hecho:         e
+Base de hechos:      { a, b, d, c, e }
+
+--- Iteración 3 --------------------------------------------------
+Base de hechos:      { a, b, d, c, e }
+Conjunto conflicto:  { R3, R6 }
+Regla seleccionada:  R3
+Regla disparada:     R3: SI b Y d ENTONCES f
+Nuevo hecho:         f
+Base de hechos:      { a, b, d, c, e, f }
+
+--- Iteración 4 --------------------------------------------------
+Base de hechos:      { a, b, d, c, e, f }
+Conjunto conflicto:  { R4, R6 }
+Regla seleccionada:  R4
+Regla disparada:     R4: SI f ENTONCES g
+Nuevo hecho:         g
+Base de hechos:      { a, b, d, c, e, f, g }
+
+--- Iteración 5 --------------------------------------------------
+Base de hechos:      { a, b, d, c, e, f, g }
+Conjunto conflicto:  { R5, R6 }
+Regla seleccionada:  R5
+Regla disparada:     R5: SI e Y g ENTONCES h
+Nuevo hecho:         h
+Base de hechos:      { a, b, d, c, e, f, g, h }
+
+--- Iteración 6 --------------------------------------------------
+Base de hechos:      { a, b, d, c, e, f, g, h }
+Conjunto conflicto:  { R6, R8 }
+Regla seleccionada:  R6
+Regla disparada:     R6: SI a ENTONCES i
+Nuevo hecho:         i
+Base de hechos:      { a, b, d, c, e, f, g, h, i }
+
+--- Iteración 7 --------------------------------------------------
+Base de hechos:      { a, b, d, c, e, f, g, h, i }
+Conjunto conflicto:  { R8 }
+Regla seleccionada:  R8
+Regla disparada:     R8: SI h ENTONCES k
+Nuevo hecho:         k
+Base de hechos:      { a, b, d, c, e, f, g, h, i, k }
+
+--- Iteración 8 --------------------------------------------------
+Base de hechos:      { a, b, d, c, e, f, g, h, i, k }
+Conjunto conflicto:  { R9 }
+Regla seleccionada:  R9
+Regla disparada:     R9: SI k ENTONCES l
+Nuevo hecho:         l
+Base de hechos:      { a, b, d, c, e, f, g, h, i, k, l }
+
+--- Iteración 9 --------------------------------------------------
+Base de hechos:      { a, b, d, c, e, f, g, h, i, k, l }
+Conjunto conflicto:  { } (vacío)
+El conjunto conflicto está vacío: no se pueden deducir más hechos.
+
+======================================================================
+RESULTADO
+======================================================================
+FRACASO: la meta 'z' NO se pudo validar con las reglas y hechos dados.
+Base de hechos final: { a, b, d, c, e, f, g, h, i, k, l }
+Reglas disparadas (en orden): { R1, R2, R3, R4, R5, R6, R8, R9 }
+======================================================================

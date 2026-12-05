@@ -1,0 +1,22 @@
+Caso de prueba CP13: Letras: la meta ya está en la base de hechos inicial
+Archivo de reglas: reglas/letras.txt
+Hechos iniciales: A, B, D
+Meta: A
+Encadenamiento: hacia adelante
+Resultado esperado: ÉXITO | Reglas esperadas: -
+
+======================================================================
+ENCADENAMIENTO HACIA ADELANTE
+======================================================================
+Meta: a
+Base de hechos inicial: { a, b, d }
+Resolución de conflictos: se selecciona la primera regla del conjunto conflicto (orden de las reglas).
+
+======================================================================
+RESULTADO
+======================================================================
+ÉXITO: la meta 'a' fue validada.
+Base de hechos final: { a, b, d }
+Reglas disparadas (en orden): { } (vacío)
+La meta ya estaba en la base de hechos inicial: no fue necesario disparar reglas.
+======================================================================

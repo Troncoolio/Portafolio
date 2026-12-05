@@ -1,0 +1,65 @@
+Caso de prueba CP14: Animales: preguntar al usuario los hechos desconocidos (hacia atrás)
+Archivo de reglas: reglas/animales.txt
+Hechos iniciales: (ninguno)
+Meta: tigre
+Encadenamiento: hacia atrás
+Respuestas del usuario:
+  ¿Es cierto que 'tiene pelo'? (s/n): s
+  ¿Es cierto que 'come carne'? (s/n): s
+  ¿Es cierto que 'color pardo'? (s/n): s
+  ¿Es cierto que 'tiene rayas negras'? (s/n): s
+Resultado esperado: ÉXITO | Reglas esperadas: R1, R5, R10
+
+======================================================================
+ENCADENAMIENTO HACIA ATRÁS
+======================================================================
+Meta: tigre
+Base de hechos inicial: { } (vacío)
+Resolución de conflictos: se prueban las reglas del conjunto conflicto en orden.
+
+Meta: tigre
+  Conjunto conflicto (reglas que concluyen 'tigre'): { R10 }
+  Regla seleccionada: R10: SI carnivoro Y color pardo Y tiene rayas negras ENTONCES tigre
+  Nuevas metas: { carnivoro, color pardo, tiene rayas negras }
+    Meta: carnivoro
+      Conjunto conflicto (reglas que concluyen 'carnivoro'): { R5, R6 }
+      Regla seleccionada: R5: SI mamifero Y come carne ENTONCES carnivoro
+      Nuevas metas: { mamifero, come carne }
+        Meta: mamifero
+          Conjunto conflicto (reglas que concluyen 'mamifero'): { R1, R2 }
+          Regla seleccionada: R1: SI tiene pelo ENTONCES mamifero
+          Nuevas metas: { tiene pelo }
+            Meta: tiene pelo
+              Conjunto conflicto (reglas que concluyen 'tiene pelo'): { } (vacío)
+              [OK] El usuario confirma 'tiene pelo'. Se agrega a la base de hechos.
+              Base de hechos: { tiene pelo }
+          Regla disparada: R1  ->  se agrega 'mamifero' a la base de hechos
+          Base de hechos: { tiene pelo, mamifero }
+        Meta: come carne
+          Conjunto conflicto (reglas que concluyen 'come carne'): { } (vacío)
+          [OK] El usuario confirma 'come carne'. Se agrega a la base de hechos.
+          Base de hechos: { tiene pelo, mamifero, come carne }
+      Regla disparada: R5  ->  se agrega 'carnivoro' a la base de hechos
+      Base de hechos: { tiene pelo, mamifero, come carne, carnivoro }
+    Meta: color pardo
+      Conjunto conflicto (reglas que concluyen 'color pardo'): { } (vacío)
+      [OK] El usuario confirma 'color pardo'. Se agrega a la base de hechos.
+      Base de hechos: { tiene pelo, mamifero, come carne, carnivoro, color pardo }
+    Meta: tiene rayas negras
+      Conjunto conflicto (reglas que concluyen 'tiene rayas negras'): { } (vacío)
+      [OK] El usuario confirma 'tiene rayas negras'. Se agrega a la base de hechos.
+      Base de hechos: { tiene pelo, mamifero, come carne, carnivoro, color pardo, tiene rayas negras }
+  Regla disparada: R10  ->  se agrega 'tigre' a la base de hechos
+  Base de hechos: { tiene pelo, mamifero, come carne, carnivoro, color pardo, tiene rayas negras, tigre }
+
+======================================================================
+RESULTADO
+======================================================================
+ÉXITO: la meta 'tigre' fue validada.
+Base de hechos final: { tiene pelo, mamifero, come carne, carnivoro, color pardo, tiene rayas negras, tigre }
+Reglas disparadas (en orden): { R1, R5, R10 }
+Reglas que llevaron a la meta:
+    R1: SI tiene pelo ENTONCES mamifero
+    R5: SI mamifero Y come carne ENTONCES carnivoro
+    R10: SI carnivoro Y color pardo Y tiene rayas negras ENTONCES tigre
+======================================================================

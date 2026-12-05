@@ -1,0 +1,15 @@
+Caso de prueba CP15: archivo con errores de sintaxis (reglas/errores.txt)
+Resultado esperado: el archivo se rechaza y se indican las líneas 7, 8, 9, 10, 12 y el id repetido R1
+
+El archivo tiene errores de sintaxis:
+  Línea 7: la regla debe tener exactamente un ENTONCES (o THEN / ->)
+      -> R2: SI C D
+  Línea 8: solo se permite un consecuente por regla
+      -> R3: SI A ENTONCES B Y C
+  Línea 9: solo se permite la conjunción Y; para una disyunción (O) escriba reglas separadas
+      -> R4: SI A O B ENTONCES D
+  Línea 10: la regla debe comenzar con SI (o IF)
+      -> R5: A Y B ENTONCES E
+  Línea 12: la regla no tiene antecedentes
+      -> R7: SI ENTONCES G
+  Identificadores de regla repetidos: R1

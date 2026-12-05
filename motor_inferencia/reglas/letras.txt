@@ -1,0 +1,22 @@
+# ==========================================================
+# Sistema de producción abstracto (ejemplo de clase)
+# Incluye: conjuntos conflicto con varias reglas, dos reglas
+# para la misma conclusión (H), un ciclo (K <-> L) y una
+# meta inalcanzable (Z).
+# Sintaxis: Rn: SI antecedente1 Y antecedente2 ... ENTONCES consecuente
+# ==========================================================
+
+R1: SI A Y B ENTONCES C
+R2: SI C Y D ENTONCES E
+R3: SI B Y D ENTONCES F
+R4: SI F ENTONCES G
+R5: SI E Y G ENTONCES H
+R6: SI A ENTONCES I
+R7: SI I Y J ENTONCES H
+R8: SI H ENTONCES K
+R9: SI K ENTONCES L
+R10: SI L ENTONCES K
+R11: SI M ENTONCES Z
+
+HECHOS: A, B, D
+META: K

@@ -1,0 +1,19 @@
+# ==========================================================
+# Sistema de producción: diagnóstico de un auto que no arranca
+# Sintaxis: Rn: SI antecedente1 Y antecedente2 ... ENTONCES consecuente
+# ==========================================================
+
+R1: SI gira el motor Y no arranca Y huele a gasolina ENTONCES motor ahogado
+R2: SI no gira el motor Y luces no encienden ENTONCES bateria descargada
+R3: SI no gira el motor Y luces encienden ENTONCES falla en motor de arranque
+R4: SI gira el motor Y no arranca Y no huele a gasolina ENTONCES sin combustible
+R5: SI sin combustible Y indicador marca lleno ENTONCES falla en bomba de gasolina
+R6: SI sin combustible Y indicador marca vacio ENTONCES tanque vacio
+R7: SI bateria descargada ENTONCES recomendar revisar bateria
+R8: SI motor ahogado ENTONCES recomendar esperar 10 minutos
+R9: SI tanque vacio ENTONCES recomendar cargar gasolina
+R10: SI falla en bomba de gasolina ENTONCES recomendar llevar al taller
+R11: SI falla en motor de arranque ENTONCES recomendar llevar al taller
+
+HECHOS: gira el motor, no arranca, no huele a gasolina, indicador marca vacio
+META: recomendar cargar gasolina
